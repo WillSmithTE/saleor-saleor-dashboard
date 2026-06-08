@@ -614,7 +614,9 @@ export const Datagrid = ({
         {rowAnchor && (
           <a
             ref={setRowAnchorRef}
-            style={{ position: "absolute", top: "-1000px", left: "-1000px" }}
+            // zIndex keeps the invisible anchor above the grid canvas so native
+            // right-click ("open in new tab") and middle-click work on the hovered cell
+            style={{ position: "absolute", top: "-1000px", left: "-1000px", zIndex: 1 }}
             tabIndex={-1}
             aria-hidden={true}
             onWheelCapture={hideLinkAndShowAfterDelay}
